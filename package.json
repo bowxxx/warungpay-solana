@@ -1,0 +1,12 @@
+{
+  "name": "warungpay-solana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WarungPay: quote a small merchant's USD bill in any Solana token using CoinGecko onchain price and liquidity data, with a safety buffer and Solana Pay URL.",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/quote.test.ts"
+  }
+}
