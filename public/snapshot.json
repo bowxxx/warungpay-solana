@@ -1,0 +1,62 @@
+{
+  "mode": "snapshot",
+  "capturedAt": "2026-12-12T12:37:23.263Z",
+  "note": "SNAPSHOT DEMO: real CoinGecko onchain data captured server-side at capturedAt. Not live. Run the Node server locally with your own CoinGecko key for live quotes. Market data by CoinGecko.",
+  "tokens": [
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6,
+      "priceUsd": 0.9990089273,
+      "totalReserveUsd": 296889875.63556653,
+      "volume24hUsd": 413066220.031025,
+      "topPoolName": "Stellar / USDC",
+      "isNativeSol": false
+    },
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Wrapped SOL",
+      "decimals": 9,
+      "priceUsd": 58.0110290004,
+      "totalReserveUsd": 15663918476.999887,
+      "volume24hUsd": 1943103832.09481,
+      "topPoolName": "MONERO / SOL",
+      "isNativeSol": true
+    },
+    {
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "symbol": "USDT",
+      "name": "USDT",
+      "decimals": 6,
+      "priceUsd": 0.9986507318,
+      "totalReserveUsd": 91471151.85602523,
+      "volume24hUsd": 20075122.6008935,
+      "topPoolName": "BCH / USDT",
+      "isNativeSol": false
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "decimals": 5,
+      "priceUsd": 0.000001889540385,
+      "totalReserveUsd": 1263791.9591349787,
+      "volume24hUsd": 243736.692675285,
+      "topPoolName": "Bonk / SOL",
+      "isNativeSol": false
+    },
+    {
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "symbol": "PYTH",
+      "name": "Pyth Network",
+      "decimals": 6,
+      "priceUsd": 0.04143675729,
+      "totalReserveUsd": 616460.3273579037,
+      "volume24hUsd": 403969.05522459,
+      "topPoolName": "PYTH / SOL 0.25%",
+      "isNativeSol": false
+    }
+  ]
+}

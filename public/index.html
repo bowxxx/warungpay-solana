@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WarungPay — accept any Solana token at your small shop</title>
+  <meta name="description" content="WarungPay helps small merchants quote a USD bill in the Solana token the customer already holds, using CoinGecko onchain price and liquidity data, with a safety buffer and a Solana Pay URL." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">For warung &amp; UMKM · CoinGecko data × Solana Pay</p>
+      <h1>WarungPay</h1>
+      <p class="lede">Your customer holds SOL, BONK, or PYTH — not dollars. WarungPay turns your bill into a clear token quote with a liquidity-aware safety buffer, warnings in plain language, and a Solana Pay link. No wallet connection, no signing, no custody.</p>
+      <div id="modeBadge" class="badge">Checking mode…</div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <h2>1 · Merchant bill</h2>
+        <label for="merchant">Shop name (optional)</label>
+        <input id="merchant" autocomplete="off" placeholder="e.g. Warung Bu Sari" value="Warung Bu Sari" />
+        <label for="item">Item (optional)</label>
+        <input id="item" autocomplete="off" placeholder="e.g. Nasi campur + es teh" value="Nasi campur + es teh" />
+        <label for="bill">Bill amount (USD)</label>
+        <input id="bill" type="number" min="0" step="0.01" value="4.50" />
+        <label for="idrRate">IDR per USD — your rate, display only (optional)</label>
+        <input id="idrRate" type="number" min="0" step="1" placeholder="e.g. 16000" />
+        <label for="recipient">Merchant Solana address (for Solana Pay URL)</label>
+        <input id="recipient" autocomplete="off" spellcheck="false" placeholder="Paste your own Solana address" />
+        <p class="hint">WarungPay never asks for a seed phrase or private key. The address is only placed inside the Solana Pay URL.</p>
+
+        <h2>2 · Customer pays with</h2>
+        <div id="tokens" class="tokens"></div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card quoteCard">
+        <h2>3 · Quote for the customer</h2>
+        <p class="payLabel">Please pay / Silakan bayar</p>
+        <p id="payAmount" class="payAmount">—</p>
+        <p id="paySub" class="hint"></p>
+        <div id="quoteRows" class="rows"></div>
+        <div id="warnings" class="warnings"></div>
+        <label for="payUrl">Solana Pay URL (show as QR in a wallet app)</label>
+        <div class="row">
+          <input id="payUrl" readonly placeholder="Add a valid merchant address to generate" />
+          <button id="copyUrl" type="button">Copy</button>
+        </div>
+        <label for="receipt">Receipt / Struk</label>
+        <textarea id="receipt" readonly rows="10"></textarea>
+        <div class="row">
+          <button id="copyReceipt" type="button">Copy receipt</button>
+          <button id="downloadReceipt" type="button">Download .txt</button>
+        </div>
+        <p class="hint">Quote only: WarungPay does not create, sign, or send any transaction. Always confirm the payment arrived in your own wallet before handing over goods.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>How it works</h3>
+      <ul>
+        <li><strong>CoinGecko data at work:</strong> live/snapshot onchain price, total DEX reserve, and 24h volume for each payment token (Solana network).</li>
+        <li><strong>Liquidity-aware buffer:</strong> 0.5% for deep markets (≥$1M reserve), 1% healthy, 2.5% thin, 5% very thin/unknown — so price movement between quote and payment does not eat the merchant's margin.</li>
+        <li><strong>Plain-language warnings:</strong> thin liquidity, extreme volume churn, and bills that are large relative to total reserve are called out before the merchant accepts the token.</li>
+        <li><strong>Solana integration:</strong> validated merchant address, SPL-token mint in the Solana Pay URL (native SOL handled separately), and a random reference key per quote for payment matching.</li>
+        <li><strong>Honesty:</strong> the static demo serves a labeled snapshot of real captured CoinGecko data; live quotes run locally with your own key, server-side only.</li>
+      </ul>
+    </section>
+
+    <footer>Market data by CoinGecko. WarungPay is a quoting tool, not a payment processor or financial advice.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
